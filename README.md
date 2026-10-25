@@ -34,33 +34,6 @@ industrial-robot/
 ---
 ## 🚀 Getting Started
 **Requirements:** Python `3.10+` + Jupyter / VS Code
-```bash
-git clone https://github.com/NazaninFereydouniF/Industrial-Robot
-cd industrial-robot
-jupyter notebook "Industrial Robot.ipynb"
-```
----
-## 💡 Usage Example
-```python
-robot = IndustrialRobot()
-robot.rotate_body_left()
-robot.move_arm_up(15)
-robot.move_arm_up(15)
-robot.rotate_body_right(20)
-robot.move_arm_down(5)
-robot.weld()
-print(robot.body.rotation)  # 10
-print(robot.arm.position)   # 25
-```
-**Output:**
-```text
-Rotating body 10 degress to the left...
-Moving arm 15 cm up...
-Moving arm 15 cm up...
-Rotating body 20 degress to the right...
-Moving arm 5 cm down...
-Welding...
-```
 ---
 ## 🧠 OOP Concepts
 - `class` and `__init__` constructors
