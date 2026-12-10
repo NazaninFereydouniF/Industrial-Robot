@@ -1,57 +1,119 @@
-# 🤖 Industrial Robot — OOP in Python
-> A clean, beginner-friendly simulation of an Industrial Welding Robot with **Composition** and **Dependency Injection**.
-![Python](https://img.shields.io/badge/Python-3.13-blue?style=flat-square&logo=python) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?style=flat-square&logo=jupyter) ![OOP](https://img.shields.io/badge/Paradigm-OOP-green?style=flat-square) ![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square) ![Status](https://img.shields.io/badge/Status-Completed-success?style=flat-square)
+# 🤖 Industrial Robot Controller
+
+> Extended OOP Python controller for an industrial robot — gripper, multi-tool head, sensors & safety.
+
+![Python](https://img.shields.io/badge/python-3.8%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Status](https://img.shields.io/badge/status-stable-brightgreen)
+
 ---
-## 📖 Overview
-This project simulates a simple **Industrial Robot** with a rotating `Body` and a movable `Arm`.
-It demonstrates two key OOP designs in Python:
-1. **Composition** — `IndustrialRobot` creates its own `Body` and `Arm`
-2. **Dependency Injection** — `Body` and `Arm` are injected from outside
-Perfect for learning **classes, encapsulation, and composition**.
+
+## ✨ What's New
+
+Expanded the minimal `Body + Arm + weld` robot into a full system:
+
+- 🦾 Absolute positioning, extension, height limits
+- 🔄 Absolute rotation with `rotate_body_to()`
+- 🖐️ Gripper + `pick()` / `place()` workflow
+- 🧰 5 tools: welder, drill, sprayer, cutter, screwdriver
+- 📡 Scan + obstacle detection
+- 🔋 Battery, speed, diagnostics, calibration
+- 🛑 Emergency stop / resume, power on / off
+- ⏭️ Batch tasks via `execute_sequence()`
+
 ---
-## ✨ Features
-- 🔄 Rotate body left / right with custom degrees
-- 🦾 Move arm up / down with custom distance (cm)
-- 🔥 Simulate welding operation
-- 🧱 Track state: `rotation` and `position`
-- 🧩 Two designs: Composition vs. Injection
-- 📓 Interactive Jupyter Notebook demo
+
+## 🚀 Quick Start
+
+**Requirements:** Python 3.8+, no external dependencies.
+
+```bash
+git clone https://github.com/NazaninFereydouniF/Industrial-Robot.git
+cd Industrial_Robot
+python Industrial_Robot.py
+```
+
 ---
-## 🗂️ Project Structure
+
+## 💡 Usage
+
+```python
+from Industrial_Robot import IndustrialRobot
+
+robot = IndustrialRobot("RB-Industrial-01")
+robot.move_arm_to(10)
+robot.pick("engine")
+robot.rotate_body_right(45)
+robot.place("assembly line")
+
+robot.weld()
+robot.drill(depth=5)
+robot.paint(color="blue")
+robot.screw(turns=8)
+robot.cut()
+
+robot.scan_environment()
+robot.status()
+```
+
+**Sequence mode:**
+
+```python
+robot.execute_sequence(["open_gripper", "close_gripper", "weld"])
+```
+
+---
+
+## 📚 API Overview
+
+| Method | Description |
+|--------|-------------|
+| `rotate_body_left/right/to()` | Relative + absolute rotation |
+| `move_arm_up/down/to()` | Vertical move with limits |
+| `extend_arm() / retract_arm()` | Reach control |
+| `pick() / place()` | Pick-and-place workflow |
+| `weld() / drill() / paint()` | Main operations |
+| `cut() / screw()` | Cutting, screw-driving |
+| `scan_environment()` | Distance + temperature |
+| `status() / run_diagnostics()` | Health report |
+| `emergency_stop() / resume()` | Safety control |
+
+---
+
+## 🏗️ Structure
+
 ```text
 industrial-robot/
-├── Industrial Robot.ipynb  # Main notebook + demo
-├── README.md               # Documentation
-└── LICENSE                 # MIT License
+├── Industrial_Robot.py  # Controller + demo
+├── README.md
+└── LICENSE
 ```
+
+```text
+IndustrialRobot
+├── Body / Arm / Gripper
+├── ToolHead (5 tools)
+└── Sensor
+```
+
 ---
-## ⚙️ Classes
-| Class | Responsibility | Attributes | Methods |
-|-------|----------------|------------|---------|
-| `IndustrialRobot` | Facade controller | `body`, `arm` | `rotate_body_left()`, `rotate_body_right()`, `move_arm_up()`, `move_arm_down()`, `weld()` |
-| `Body` | Rotation logic | `rotation` | `rotate_left()`, `rotate_right()` |
-| `Arm` | Movement + welding | `position` | `move_up()`, `move_down()`, `weld()` |
+
+## 🛡️ Safety
+
+- Arm `min/max_height` limits, normalized 0-360° rotation
+- Blocked commands when off / emergency-stopped, battery < 10% + obstacle < 20 cm alerts
+
 ---
-## 🚀 Getting Started
-**Requirements:** Python `3.10+` + Jupyter / VS Code
+
+## 🗺️ Roadmap
+
+- [ ] CLI teleoperation + CSV logging
+- [ ] Simple GUI + `pytest` tests
+- [ ] ROS2 bridge for real hardware
+
 ---
-## 🧠 OOP Concepts
-- `class` and `__init__` constructors
-- Encapsulation of state and behavior
-- **Composition:** Robot *has-a* Body and Arm
-- **Injection:** `IndustrialRobot(body, arm)` for testability
-- Introspection with `vars(robot)`
----
-## 🛣️ Roadmap
-- [ ] Add `Gripper` class
-- [ ] Add limits and validation
-- [ ] Add `pytest` tests
-- [ ] Convert to `robot.py` module
----
-## 🤝 Contributing
-Fork the repo, open an issue or submit a pull request — contributions welcome!
----
-## 📄 License
-Distributed under the **MIT License**. See `LICENSE` for details.
----
-⭐ If this helped you learn OOP, please give it a star!
+
+## 🤝 Contributing & 📄 License
+
+Fork → `git checkout -b feature/my-feature` → Pull Request. MIT License — see `LICENSE`.
+⭐ Star us on GitHub if useful!
